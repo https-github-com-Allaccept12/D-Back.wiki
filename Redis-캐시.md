@@ -47,3 +47,6 @@ JMeter를 이용해 성능테스트를 해본 결과 메인페이지나 상세�
 # 4. 캐시 적용 후 성능 변화
 
 # 5. 레퍼런스
+https://kukekyakya.tistory.com/11
+
+https://chrisjune-13837.medium.com/redis-vs-memcached-10e796ddd717
