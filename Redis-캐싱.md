@@ -4,4 +4,6 @@ JMeter를 이용해 성능테스트를 해본 결과 메인페이지나 상세�
 # 2. 인 메모리 데이터 저장소 종류(Memcashed vs Redis)
 ![image](https://user-images.githubusercontent.com/87018762/161697585-c00eadce-083c-4f1f-89cb-902d1a75cfe2.png)
 
+
 두 저장소 모두 key-value 방식의 인메모리 방식으로 문법적으로 사용하기 쉽고 1ms 이하의 응답시간을 제공하여 디스크 기반의 데이터베이스보다 빠르게 데이터를 읽을 수 있지만 String 뿐만 아니라 List, Set, Hash 등 다양한 데이터 구조를 저장할 수 있고 돌발 상황 발생 시 데이터를 복구 할수 있는 Redis를 사용하기로 결정하였습니다.
+
