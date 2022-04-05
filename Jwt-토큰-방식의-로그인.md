@@ -11,7 +11,7 @@ Refresh Token을 사용하기로 하고 Refresh Token을 서버에 어떻게 저
 
 쿼리를 보내 상대적으로 속도가 느린 데이터베이스에서 토큰을 가져오기 보다는 Redis 서버에 토큰을 캐시로 저장하여 빠르게 가져올수 있고 토큰의 유효시간이 지나면 자동으로 삭제되는 인메모리 저장방식을 사용하기로 결정하였습니다.
 
-```
+```java
 @Service
 @RequiredArgsConstructor
 public class RedisService {
@@ -37,7 +37,7 @@ public class RedisService {
 }
 ```
 
-```
+```java
 @Transactional
     public TokenResponseDto refresh(String accessToken, String refreshToken) {
 
