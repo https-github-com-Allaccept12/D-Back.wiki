@@ -8,3 +8,23 @@
 따라서 CI/CD에 무중단 배포를 추가하여, 서비스 배포 이후에도 서비스 중단없이 유저의 사용성을 보장하는 방식으로 인프라를 구축하게 되었다. 프로젝트를 개발하는 우리 역시, 중단 배포를 한 뒤 새로 배포된 배포파일이 문제 없이 100프로 가동된다는 점을 확신할 수 없기 때문에, 무중단 배포를 하게 되면 서버에 대한 부담을 덜 수 있다고 판단했다.
 
 # 4. 의견 조율
+### CI/CD
+Option 1) Jenkins <br/>
+Option 2) Github Action <br/>
+Option 3) Travis <br/>
+<br/>
+**Jenkins**의 경우 CI/CD로 가장 유명하고 다양한 커스터마이징이 가능하나 서버를 별도로 운영해야하는 문제점이 있었다. 또한 도커로 이미지를 빌드해서 컨테이너로 올려야 했기 때문에, 다른 CI/CD를 구성하는 것보다 학습량이 많이 필요하여 프로젝트 기한 상 좀 더 쉬운 옵션을 찾아가기로 했다. <br/>
+**Github Action**은 Jenkins에 비해 쉬운 설정과, 깃허브와 같이 사용하기 쉽다는 점이 가장 큰 장점으로 꼽혔다. 깃허브를 협업툴로 사용하고 있었기 때문에, 고려되던 **Travis CI**에 비해서 깃액션의 장점이 매우 커, 최종적으로 깃허브 액션을 사용하게 되었다. 
+<br/>
+### DevOps 
+Option 1) Rolling Deployment Strategy <br/>
+Option 2) Blue-Green Deployment Strategy <br/>
+Option 3) Canary Deployment Strategy <br/>
+<br/>
+롤링 전략의 경우, 세 가지 옵션 중 가장 기본적인 옵션으로, 구 버전에서 신 버전으로 트래픽을 점진적으로 전환하는 배포방식이었다. 문제는 배포 중 한쪽 인스턴스의 수가 감소되기 때문에 서버 처리 용량을 미리 고려해야 한다.
+
+#6. 레퍼런스
+[무중단 배포 아키텍처](https://www.samsungsds.com/kr/insights/1256264_4627.html)
+[배포 전략의 종류](https://reference-m1.tistory.com/211)
+
+
