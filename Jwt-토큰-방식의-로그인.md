@@ -8,6 +8,33 @@ Jwt 토큰 방식으로 구현하던 중 한번 생성된 토큰은 더이상 �
 Refresh Token을 사용하기로 하고 Refresh Token을 서버에 어떻게 저장할지가 관건이었습니다.
 - 데이터베이스에 Refresh Token을 저장
 - 인메모리 저장방식인 Redis에 Refresh Token을 저장
+
 쿼리를 보내 상대적으로 속도가 느린 데이터베이스에서 토큰을 가져오기 보다는 Redis 서버에 토큰을 캐시로 저장하여 빠르게 가져올수 있고 토큰의 유효시간이 지나면 자동으로 삭제되는 인메모리 저장방식을 사용하기로 결정하였습니다.
+
+```
+@Service
+@RequiredArgsConstructor
+public class RedisService {
+
+    private final RedisTemplate redisTemplate;
+
+    // 키-벨류값으로 토큰 저장
+    public void setValues(String token, Long accountId){
+        ValueOperations<String, String> values = redisTemplate.opsForValue();
+        values.set(accountId.toString(), token, Duration.ofMinutes(14 * 24 * 60));  // 2주 뒤 메모리에서 삭제된다.
+    }
+
+    // 키값으로 토큰 가져오기
+    public String getValues(Long accountId){
+        ValueOperations<String, String> values = redisTemplate.opsForValue();
+        return values.get(accountId.toString());
+    }
+
+    // 키값으로 토큰 삭제
+    public void delValues(Long accountId) {
+        redisTemplate.delete(accountId.toString());
+    }
+}
+```
 
 # 4. 레퍼런스
