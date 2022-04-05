@@ -45,6 +45,15 @@ JMeter를 이용해 성능테스트를 해본 결과 메인페이지나 상세�
 ```
 
 # 4. 캐시 적용 후 성능 변화
+- 캐시 적용 전 JMeter 결과
+
+![캡처 500 1 100](https://user-images.githubusercontent.com/87018762/161744652-efc0f03f-cd7a-4b47-b911-4de29fc64015.PNG)
+
+- 캐시 적용 후 JMeter 결과
+
+![500 1 100 3차 개선](https://user-images.githubusercontent.com/87018762/161744705-dc05d818-8c92-4d95-9adb-ebb1a4a90b2f.PNG)
+
+유저 수, 시간, 루프카운트를 각각 500, 1, 100으로 놓고 테스트한 결과 캐시를 적용한 마이페이지와 페인페이지에서 유의미한 성능 개선이 있음을 확인하였습니다.
 
 # 5. 레퍼런스
 https://kukekyakya.tistory.com/11
