@@ -122,7 +122,7 @@ private void postImageBatchInsert(List<PostImage> bowl) {
 **4) batch insert를 사용**
 ![배치인서트 2](https://user-images.githubusercontent.com/91513499/161696244-61c8cdfe-3e83-4471-bc44-5ecfc3f765eb.PNG)
 
-6. 레퍼런스
+# 6. 레퍼런스
 
 [Hibernate doc 문서](https://docs.jboss.org/hibernate/orm/5.4/userguide/html_single/Hibernate_User_Guide.html#batch-session-batch-insert)
 
