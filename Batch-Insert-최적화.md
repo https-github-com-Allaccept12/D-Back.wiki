@@ -69,7 +69,7 @@ Option 2) Spring Data Jpa를 벗어나 Spring Data JDBC를 사용한 batch inser
 
 ```
 # 5. 의견 결정
-옵션 2번을 사용하기 위해 태그와 이미지를 일괄로 업데이트 하는 BatchInsertRepository를 별도로 만들어서 해당 로직을 서비스단에서 분리한 후, <br/> JdbcTemplate.batchUpdate()를 사용하여 아래와 같은 배치 인서트 메소드를 별도로 만들었다.
+옵션 2번을 사용하기 위해 태그와 이미지를 일괄로 업데이트 하는 **BatchInsertRepository**를 별도로 만들어서 해당 로직을 서비스단에서 분리한 후, **JdbcTemplate.batchUpdate()**를 사용하여 아래와 같은 배치 인서트 메소드를 별도로 만들었다.
 
 ### jdbcTemplate.batchUpdate()를 이용한 batch Insert
 ```java
