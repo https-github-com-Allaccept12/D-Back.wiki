@@ -1,1 +1,1 @@
-![DPLUS_ERD.PNG](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/001d9392-516d-4194-8a09-629dddfb957c/DPLUS_ERD.png)
+![erd](https://user-images.githubusercontent.com/79740505/161682080-f475152d-f021-4707-8da7-68b74004ee1b.PNG)
