@@ -37,4 +37,42 @@ public class RedisService {
 }
 ```
 
+```
+@Transactional
+    public TokenResponseDto refresh(String accessToken, String refreshToken) {
+
+        // 리프레쉬 토큰 기간 만료 에러
+        if (!jwtTokenProvider.validateRefreshToken(refreshToken)) {
+            throw new ErrorCustomException(ErrorCode.TOKEN_EXPIRATION_ERROR);
+        }
+
+        Long userPk = Long.parseLong(jwtTokenProvider.getUserPk(refreshToken));
+        String getRefreshToken = redisService.getValues(userPk);
+        Account account = accountRepository.findById(userPk)
+                .orElseThrow(() -> new ErrorCustomException(ErrorCode.NO_USER_ERROR));
+
+        // 액세스 토큰이 만료되지 않았을 때 새 토큰 발급 요청이 들어온 경우 해킹으로 간주, 토큰 만료 에러
+        if (jwtTokenProvider.validateRefreshToken(accessToken)) {
+            redisService.delValues(userPk);
+            throw new ErrorCustomException(ErrorCode.TOKEN_EXPIRATION_ERROR);
+        }
+        
+        // 클라이언트 로컬 스토리지에 저장된 리프레쉬 토큰과 레디스 서버에 저장된 리프레쉬 토큰이 일치하지 않는 경우 해킹으로 간주, 토큰 불일치 에러
+        if (!refreshToken.equals(getRefreshToken)) {
+            throw new ErrorCustomException(ErrorCode.NO_MATCH_ITEM_ERROR);
+        }
+
+        String updateToken = jwtTokenProvider.createToken(Long.toString(account.getId()), account.getEmail());
+        String updateRefreshToken = jwtTokenProvider.createRefreshToken(Long.toString(account.getId()));
+        redisService.delValues(userPk); // 기존의 레디스 서버에 있던 리프레쉬 토큰 삭제
+        redisService.setValues(updateRefreshToken, userPk); // 새로 발급된 리프레쉬 토큰 레디스 서버에 저장
+
+        // 새로 발급된 액세스 토큰과 리프레쉬 토큰을 클라이언트로 리턴
+        return TokenResponseDto.builder()
+                .accessToken(updateToken)
+                .refreshToken(updateRefreshToken)
+                .build();
+    }
+```
+
 # 4. 레퍼런스
