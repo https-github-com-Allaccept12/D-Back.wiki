@@ -11,8 +11,9 @@ JMeter를 이용해 성능테스트를 해본 결과 메인페이지나 상세�
 - 캐시가 필요하다고 판단되는 페이지에 @Cacheable 어노테이션을 추가해 Redis 저장소에 저장
 
 ```java
-@Transactional(readOnly = true)
-    @Cacheable(value="mainByInterest", key="#interest",condition="#interest != null")
+    @Transactional(readOnly = true)
+    // 첫 조회때 interest 파라미터가 null이 아니면 interest를 키값으로 캐싱
+    @Cacheable(value="mainByInterest", key="#interest",condition="#interest != null") 
     public MainResponseDto mostPopularArtWork(Long accountId, String interest) {
         if (accountId != 0) {
             List<ArtworkMain> artWorkList = getArtworkList(interest);
@@ -28,8 +29,9 @@ JMeter를 이용해 성능테스트를 해본 결과 메인페이지나 상세�
 
 - 캐시에 저장된 데이터가 변경되었을때 @CacheEvict 어노테이션을 추가하여 캐시를 삭제하고 새롭게 DB에서 조회
 ```java
-@Transactional
-    @CacheEvict(value="mainByInterest", key="#category")
+    @Transactional
+    // 데이터가 삭제될때 키값이 category(interest)인 캐시를 삭제
+    @CacheEvict(value="mainByInterest", key="#category") 
     public void deleteArtwork(Long accountId, Long artworkId, String category) {
         ArtWorks artWorks = artworkValidation(accountId, artworkId);
         List<ArtWorkImage> artWorkImages = artWorkImageRepository.findByArtWorksId(artWorks.getId());
