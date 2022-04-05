@@ -29,8 +29,8 @@ Option 3) Canary Deployment Strategy <br/>
 프로젝트의 규모와 시간자원을 고려하여, CI/CD는 깃액션으로, 데브옵스는 Nginx를 사용하여 블루-그린 배포를 진행하게 되었다. 
 
 # 6. 레퍼런스
-[무중단 배포 아키텍처](https://www.samsungsds.com/kr/insights/1256264_4627.html)
-[배포 전략의 종류](https://reference-m1.tistory.com/211)
-[Blue-GreenDeployment(블루 그린 배포)란?](https://www.redhat.com/ko/topics/devops/what-is-blue-green-deployment)
+[무중단 배포 아키텍처](https://www.samsungsds.com/kr/insights/1256264_4627.html)<br/>
+[배포 전략의 종류](https://reference-m1.tistory.com/211)<br/>
+[Blue-GreenDeployment(블루 그린 배포)란?](https://www.redhat.com/ko/topics/devops/what-is-blue-green-deployment)<br/>
 
 
