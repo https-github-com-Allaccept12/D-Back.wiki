@@ -26,11 +26,31 @@ Option 3) Canary Deployment Strategy <br/>
 블루-그린 배포는 블루를 구버전, 그린을 신버전으로 지칭하며 구버전과 동일하게 신버전의 인스턴스를 구성 후, 로드밸런서를 통해 신버전으로 트래픽을 전환하는 배포방식이다. 블루에서 그린으로 프로덕션 트래픽이 이전되면 블루는 롤백에 대비해 대기로 두거나, 프로덕션에서 가져온 후 업데이트 하여 현 배포버전의 다음 빌드를 준비할 수 있게 된다.
 
 # 5. 의견 결정
-프로젝트의 규모와 시간자원을 고려하여, CI/CD는 깃액션으로, 데브옵스는 Nginx를 사용하여 블루-그린 배포를 진행하게 되었다. 
+프로젝트의 규모와 시간자원을 고려하여, CI/CD는 깃액션으로, 데브옵스는 Nginx를 사용하여 블루-그린 배포를 진행하게 되었다. Nginx는 reversed proxy를 서버 블록에 적용하여, 해당 서버에 접속하는 클라이언트 서버 IP를 모두 숨길 수 있게 하였다. 제공하는 프록시 서버의 IP만 공개하면서 해킹에 대한 대비를 할 수 있게 된다는 장점이 있다.
+
+```
+server {
+	
+     listen 80;
+
+	 ...
+    
+     location ^~ /api {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+     }
+    
+     ...
+    
+}
+```
 
 # 6. 레퍼런스
 [무중단 배포 아키텍처](https://www.samsungsds.com/kr/insights/1256264_4627.html)<br/>
 [배포 전략의 종류](https://reference-m1.tistory.com/211)<br/>
 [Blue-GreenDeployment(블루 그린 배포)란?](https://www.redhat.com/ko/topics/devops/what-is-blue-green-deployment)<br/>
+[Nginx - Reverse Proxy 설정 및 요소 이해하기](https://phsun102.tistory.com/47)
 
 
