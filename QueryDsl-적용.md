@@ -55,6 +55,6 @@ private BooleanExpression isCategory(String category) {
 ```
 
 # 5.레퍼런스
-[Spring Boot에 QueryDSL을 사용해보자](https://tecoble.techcourse.co.kr/post/2021-08-08-basic-querydsl/)
-[[QueryDSL] JPQL vs Query DSL](https://zzerosouth.tistory.com/26)
+[Spring Boot에 QueryDSL을 사용해보자](https://tecoble.techcourse.co.kr/post/2021-08-08-basic-querydsl/) <br/>
+[[QueryDSL] JPQL vs Query DSL](https://zzerosouth.tistory.com/26)<br/>
 [Querydsl: 소개와 사용법](https://madplay.github.io/post/introduction-to-querydsl)
