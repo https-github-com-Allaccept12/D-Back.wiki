@@ -3,7 +3,7 @@
     <li><a href="https://github.com/https-github-com-Allaccept12/D-Back/wiki/ERD">📑 ERD</li>
     <li><a href="https://github.com/https-github-com-Allaccept12/D-Back/wiki/Architecture">🛠 Architecture</li>
     <li><a href="https://www.notion.so/robinchoi11/API-d7d777c8aed8498b809fc0b5fe94d845">💡 API </li>
-    <li><a href="">📌 기술스택 </li>
+    <li><a href="https://github.com/https-github-com-Allaccept12/D-Back/wiki/%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D">📌 기술스택 </li>
 </ul>
 <h1>😎 Trouble Shooting</h1>
 <ul>
