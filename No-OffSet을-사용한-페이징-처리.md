@@ -25,8 +25,7 @@
                 .leftJoin(artWorkLikes).on(artWorkLikes.artWorks.eq(artWorks))
                 .offset(paging.getOffset())
                 .limit(paging.getPageSize())
-                .where(isLastArtworkId(lastArtworkId),
-                        isCategory(category),
+                .where(isCategory(category),
                         artWorks.scope.isTrue())
                 .groupBy(artWorks.id)
                 .orderBy(isArtWorkSort(sortSign))
