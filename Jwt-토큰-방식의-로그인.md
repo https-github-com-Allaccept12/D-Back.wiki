@@ -76,3 +76,4 @@ public class RedisService {
 ```
 
 # 4. 레퍼런스
+JWT와 SESSION 고찰 https://github.com/boojongmin/memo/issues/7
